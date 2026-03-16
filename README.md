@@ -8,7 +8,7 @@ The pipeline demonstrates orchestration, containerization, and data processing p
 
 ## Architecture
 
-
+<img src="ETL pipeline with Apache Airflow diagram.png" alt="Diagrama da Arquitetura" width="500">
 
 ## Technologies
 
