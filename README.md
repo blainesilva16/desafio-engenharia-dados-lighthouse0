@@ -1,45 +1,57 @@
-Overview
-========
+# Northwind ETL Pipeline with Apache Airflow
 
-Welcome to Astronomer! This project was generated after you ran 'astro dev init' using the Astronomer CLI. This readme describes the contents of the project, as well as how to run Apache Airflow on your local machine.
+## Overview
 
-Project Contents
-================
+This project implements an ETL pipeline using Apache Airflow to extract customer data from a PostgreSQL source database, transform it, and load it into a target database.
 
-Your Astro project contains the following files and folders:
+The pipeline demonstrates orchestration, containerization, and data processing practices used in modern data engineering workflows.
 
-- dags: This folder contains the Python files for your Airflow DAGs. By default, this directory includes one example DAG:
-    - `example_astronauts`: This DAG shows a simple ETL pipeline example that queries the list of astronauts currently in space from the Open Notify API and prints a statement for each astronaut. The DAG uses the TaskFlow API to define tasks in Python, and dynamic task mapping to dynamically print a statement for each astronaut. For more on how this DAG works, see our [Getting started tutorial](https://www.astronomer.io/docs/learn/get-started-with-airflow).
-- Dockerfile: This file contains a versioned Astro Runtime Docker image that provides a differentiated Airflow experience. If you want to execute other commands or overrides at runtime, specify them here.
-- include: This folder contains any additional files that you want to include as part of your project. It is empty by default.
-- packages.txt: Install OS-level packages needed for your project by adding them to this file. It is empty by default.
-- requirements.txt: Install Python packages needed for your project by adding them to this file. It is empty by default.
-- plugins: Add custom or community plugins for your project to this file. It is empty by default.
-- airflow_settings.yaml: Use this local-only file to specify Airflow Connections, Variables, and Pools instead of entering them in the Airflow UI as you develop DAGs in this project.
+## Architecture
 
-Deploy Your Project Locally
-===========================
 
-Start Airflow on your local machine by running 'astro dev start'.
 
-This command will spin up five Docker containers on your machine, each for a different Airflow component:
+## Technologies
 
-- Postgres: Airflow's Metadata Database
-- Scheduler: The Airflow component responsible for monitoring and triggering tasks
-- DAG Processor: The Airflow component responsible for parsing DAGs
-- API Server: The Airflow component responsible for serving the Airflow UI and API
-- Triggerer: The Airflow component responsible for triggering deferred tasks
+- Python
+- Apache Airflow
+- Docker
+- PostgreSQL
+- Pandas
+- SQLAlchemy
 
-When all five containers are ready the command will open the browser to the Airflow UI at http://localhost:8080/. You should also be able to access your Postgres Database at 'localhost:5432/postgres' with username 'postgres' and password 'postgres'.
+## Pipeline Steps
 
-Note: If you already have either of the above ports allocated, you can either [stop your existing Docker containers or change the port](https://www.astronomer.io/docs/astro/cli/troubleshoot-locally#ports-are-not-available-for-my-local-airflow-webserver).
+1. Extract customer data from the Northwind database.
+2. Convert query results to a Pandas DataFrame.
+3. Save the raw data locally as JSON.
+4. Load processed data into a target PostgreSQL database.
 
-Deploy Your Project to Astronomer
-=================================
+## Running the Project
 
-If you have an Astronomer account, pushing code to a Deployment on Astronomer is simple. For deploying instructions, refer to Astronomer documentation: https://www.astronomer.io/docs/astro/deploy-code/
+1. Start the containers
 
-Contact
-=======
+```bash
+docker compose up -d
+```
 
-The Astronomer CLI is maintained with love by the Astronomer team. To report a bug or suggest a change, reach out to our support.
+2. Open Airflow UI
+
+```bash
+http://localhost:6563
+```
+
+3. Trigger the DAG:
+
+```bash
+lighthouse_0_northwind_customers_pipeline
+```
+
+## Learning Outcomes
+
+This project demonstrates:
+
+- building ETL pipelines with Airflow
+- orchestrating workflows with DAGs
+- containerized data infrastructure
+- debugging Airflow pipelines
+- integrating Python, SQL, and Docker
